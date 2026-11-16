@@ -155,14 +155,14 @@ the wrong place. Omit `quote` for a note-wide comment.
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/day-blocks?date=YYYY-MM-DD` | List a day's blocks, in timeline order. Also creates that day's recurring blocks if they are not there yet |
-| POST | `/day-blocks` | Create a block (body: `{ date, title, duration_minutes, anchor_time? }`). Placed in the first free slot; `anchor_time` (HH:MM) pins it to a fixed hour |
-| PATCH | `/day-blocks/:id` | Update a block for that day only. `done: true/false` checks or unchecks it |
+| POST | `/day-blocks` | Create a block (body: `{ date, title, type?, duration_minutes, anchor_time?, filter_tag_id?, filter_due? }`). Placed in the first free slot; `anchor_time` (HH:MM) pins it to a fixed hour. A task bucket (`type: tasks`) can filter its tasks: `filter_tag_id` (one page) and `filter_due` (array of `today`, `overdue`, `week`, `asap`, `someday`, `all`; null = the day's tasks) |
+| PATCH | `/day-blocks/:id` | Update a block for that day only (`title`, `duration_minutes`, `anchor_time`, `note`, and on a task bucket `filter_tag_id` / `filter_due`). `done: true/false` checks or unchecks it |
 | DELETE | `/day-blocks/:id` | Delete a block. On a recurring block: removes it from that day only, the repetition continues |
 | POST | `/day-blocks/:id/notes/:noteId` | Link a note to a block: where the user prepares it, then writes what happened. Blocks return `notes`, `note` (text of the first one), `kept_notes` and `entry_id` |
 | DELETE | `/day-blocks/:id/notes/:noteId` | Unlink a note from a block |
 | GET | `/recurring-blocks?date=YYYY-MM-DD` | List the blocks that come back on chosen weekdays, with the rule in force on that date |
 | POST | `/recurring-blocks` | Make a block recurring (body: `{ weekdays, block_id }` from an existing block, or `{ weekdays, title, duration_minutes, anchor_time?, start_date? }`) |
-| PATCH | `/recurring-blocks/:id` | Change a recurring block from a date onward (body: `{ title?, duration_minutes?, anchor_time?, weekdays?, from_date? }`) |
+| PATCH | `/recurring-blocks/:id` | Change a recurring block from a date onward (body: `{ title?, duration_minutes?, anchor_time?, weekdays?, filter_tag_id?, filter_due?, from_date? }`) |
 | DELETE | `/recurring-blocks/:id?from_date=YYYY-MM-DD` | Stop the repetition from a date onward |
 | POST | `/recurring-blocks/:id/notes/:noteId` | Keep a note in the repetition from `from_date` on ("Keep for the following days"): every occurrence shows it, days already planned included. Repetitions list their kept notes in `notes` |
 | DELETE | `/recurring-blocks/:id/notes/:noteId?from_date=YYYY-MM-DD` | Stop keeping it from that date: earlier days keep it |

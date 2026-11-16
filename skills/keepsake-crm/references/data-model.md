@@ -122,9 +122,18 @@ A calendar day carrying the user's **intention or question of the day** — one 
 ### Day block and recurring block
 
 A **day block** is a time block on a day's timeline: an activity (`type: block`) or a
-task bucket (`type: tasks`, groups the day's untimed tasks). It has a `title`, a
-`duration_minutes`, an optional `anchor_time` (HH:MM, fixed hour) and `done_at` once
-checked.
+task bucket (`type: tasks`). It has a `title`, a `duration_minutes`, an optional
+`anchor_time` (HH:MM, fixed hour) and `done_at` once checked.
+
+A task bucket shows tasks. By default, the day's untimed tasks (today, overdue and
+ASAP on today). It can filter them instead: `filter_tag_id` (one page, e.g. a
+project) and `filter_due` (any of `today`, `overdue` — on today only —, `week` —
+from that day to Sunday —, `asap`, `someday`, `all`). Every bucket shows ALL the open
+tasks that match its filter, even if another bucket shows them too: two "Project X"
+buckets in a day show the same tasks, and a task checked in the morning leaves the
+afternoon one. The app shows what fits in the block's duration (each task's
+`duration_minutes`, 15 min without one) and the rest under "show more". A recurring
+task bucket passes its filter to each day.
 
 A **recurring block** is a rule: "this block comes back on these weekdays"
 (`weekdays`, ISO 1 = Monday … 7 = Sunday). Each planned day gets its own day block,

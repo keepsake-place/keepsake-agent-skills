@@ -4,6 +4,16 @@ All notable changes to the Keepsake Agent Skill will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.12.0] - 2026-11-16
+
+### Added
+- **Task buckets that show what you choose.** A task block (`type: tasks`) can
+  filter its tasks by one page (`filter_tag_id`) and by due dates (`filter_due`:
+  today, overdue, this week, ASAP, someday, all), on `create_day_block`,
+  `update_day_block`, `create_recurring_block` and `update_recurring_block`.
+  "Dev Keepsake from 10 to 11" now means a block that shows only that project's
+  tasks. A recurring bucket keeps its filter every day.
+
 ## [1.11.0] - 2026-11-04
 
 ### Added
