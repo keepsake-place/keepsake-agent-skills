@@ -4,6 +4,20 @@ All notable changes to the Keepsake Agent Skill will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.13.0] - 2026-11-17
+
+### Added
+- **Plan the day, favor flow.** The skill now explains how a Keepsake day works:
+  a sequence of time blocks, planned with the clock and lived without it. Your
+  agent proposes an order before creating blocks, keeps fixed hours for real
+  appointments, gives creative work long uninterrupted blocks, never tells you
+  you are "late", and suggests moving what won't fit to tomorrow.
+- **People and pages on a block.** `create_day_block` and `update_day_block`
+  accept `contact_ids`, `company_ids` and `tag_ids`; a title like
+  "Meeting #Project# with @Name@" links them on its own.
+- **Block or task?** A simple test: if it is not done today, must it still be
+  done later? Yes → a task. No → a block.
+
 ## [1.12.0] - 2026-11-16
 
 ### Added

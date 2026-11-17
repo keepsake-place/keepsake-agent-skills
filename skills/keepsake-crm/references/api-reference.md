@@ -155,8 +155,8 @@ the wrong place. Omit `quote` for a note-wide comment.
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/day-blocks?date=YYYY-MM-DD` | List a day's blocks, in timeline order. Also creates that day's recurring blocks if they are not there yet |
-| POST | `/day-blocks` | Create a block (body: `{ date, title, type?, duration_minutes, anchor_time?, filter_tag_id?, filter_due? }`). Placed in the first free slot; `anchor_time` (HH:MM) pins it to a fixed hour. A task bucket (`type: tasks`) can filter its tasks: `filter_tag_id` (one page) and `filter_due` (array of `today`, `overdue`, `week`, `asap`, `someday`, `all`; null = the day's tasks) |
-| PATCH | `/day-blocks/:id` | Update a block for that day only (`title`, `duration_minutes`, `anchor_time`, `note`, and on a task bucket `filter_tag_id` / `filter_due`). `done: true/false` checks or unchecks it |
+| POST | `/day-blocks` | Create a block (body: `{ date, title, type?, duration_minutes, anchor_time?, filter_tag_id?, filter_due?, contact_ids?, company_ids?, tag_ids? }`). Placed in the first free slot; `anchor_time` (HH:MM) pins it to a fixed hour. A task bucket (`type: tasks`) can filter its tasks: `filter_tag_id` (one page) and `filter_due` (array of `today`, `overdue`, `week`, `asap`, `someday`, `all`; null = the day's tasks) |
+| PATCH | `/day-blocks/:id` | Update a block for that day only (`title`, `duration_minutes`, `anchor_time`, `note`, `contact_ids` / `company_ids` / `tag_ids` — replace semantics, and on a task bucket `filter_tag_id` / `filter_due`). A title with `#page#` or `@Name@` also links what it names. `done: true/false` checks or unchecks it |
 | DELETE | `/day-blocks/:id` | Delete a block. On a recurring block: removes it from that day only, the repetition continues |
 | POST | `/day-blocks/:id/notes/:noteId` | Link a note to a block: where the user prepares it, then writes what happened. Blocks return `notes`, `note` (text of the first one), `kept_notes` and `entry_id` |
 | DELETE | `/day-blocks/:id/notes/:noteId` | Unlink a note from a block |
