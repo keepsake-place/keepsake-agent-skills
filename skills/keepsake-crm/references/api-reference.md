@@ -74,7 +74,7 @@ Authorization: Bearer ksk_YOUR_API_KEY
 | GET | `/tasks/today` | Get today's tasks |
 | GET | `/tasks/overdue` | Get overdue tasks |
 | GET | `/tasks/:id` | Get a single task |
-| POST | `/tasks` | Create a task |
+| POST | `/tasks` | Create a task. `header_id` links it to that section's tag page and places it at the end of the section (no need to resend `tasks_order`) |
 | PATCH | `/tasks/:id` | Update a task |
 | DELETE | `/tasks/:id` | Delete a task |
 | POST | `/tasks/:id/complete` | Complete a task (auto-creates next for recurring) |
@@ -194,7 +194,7 @@ rewritten. To change or skip **one day only**, act on that day's block
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/task-headers` | List all sections |
-| POST | `/task-headers` | Create a section (body: `{ name, position? }`) |
+| POST | `/task-headers` | Create a section (body: `{ name, description?, collapsed?, tag_id? }`). `tag_id` adds it at the bottom of that tag page |
 | PATCH | `/task-headers/:id` | Update a section |
 | DELETE | `/task-headers/:id` | Delete a section |
 

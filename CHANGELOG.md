@@ -7,6 +7,9 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 ## [1.13.0] - 2026-11-17
 
 ### Added
+- **File a task in a section directly.** `header_id` when creating a task places
+  it at the end of that section; `tag_id` when creating a section adds it at the
+  bottom of the tag page. No need to rewrite the page's whole task order.
 - **Plan the day, favor flow.** The skill now explains how a Keepsake day works:
   a sequence of time blocks, planned with the clock and lived without it. Your
   agent proposes an order before creating blocks, keeps fixed hours for real
