@@ -4,6 +4,17 @@ All notable changes to the Keepsake Agent Skill will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.14.0] - 2026-11-23
+
+### Added
+- **Merge duplicate people.** `merge_contacts` brings two records of the same
+  person together: entries, tasks, notes, companies and tags move to the record
+  you keep, missing details are filled in, and nothing is lost. Creating a
+  contact whose name already exists still works, and your agent is told about it.
+- **Several emails and phone numbers per person.** `emails` and `phones` on
+  `create_contact` and `update_contact`, each labelled personal, work, mobile or
+  other. The first one stays the main `email` / `phone`.
+
 ## [1.13.0] - 2026-11-17
 
 ### Added

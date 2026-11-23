@@ -18,8 +18,10 @@ A person in the user's network.
 | id | uuid | auto | Unique identifier |
 | first_name | string | yes | First name |
 | last_name | string | no | Last name |
-| email | string | no | Email address |
-| phone | string | no | Phone number |
+| email | string | no | Main email address (first of `emails`) |
+| phone | string | no | Main phone number (first of `phones`) |
+| emails | array | no | All email addresses, main one first: `[{ value, label }]`, label `personal`, `work`, `other` or null |
+| phones | array | no | All phone numbers, main one first: `[{ value, label }]`, label `mobile`, `personal`, `work`, `other` or null |
 | job_title | string | no | Job title |
 | address | string | no | Physical address |
 | birth_day / birth_month / birth_year | integer | no | Birthday (write it with `birthday: "YYYY-MM-DD"`) |
@@ -29,6 +31,8 @@ A person in the user's network.
 | updated_at | timestamp | auto | Last update |
 
 A contact's company is always a **company record**, never free text. `company: "Name"` on create/update is a shortcut that links (or creates) the record.
+
+Sending `emails` / `phones` replaces the whole list; sending `email` / `phone` changes only the main one and keeps the others. Two records for the same person are merged (`POST /contacts/:id/merge`), never deleted, so nothing is lost.
 
 ### Company
 

@@ -102,6 +102,10 @@ Keepsake is the **connective tissue**: every element can be linked to all three 
 
 **Companies**: a person's company is always a company record, never free text. The quickest path: `create_contact` / `update_contact` with `company: "Name"` — Keepsake finds that company (ignoring case and accents) or creates it, then links the person. For a specific role, several companies, or to detach someone, use `link_contact_company` (with `role`) and `unlink_contact_company`. Each contact returns its companies in `companies`. If two records describe the same organization, confirm with your user which one to keep, then `merge_companies` — contacts, entries, tags, details and notes move over, nothing is lost.
 
+**Several emails and phones**: a person can have a personal and a work address, a mobile and a landline. Pass them all with `emails` / `phones` (`[{ value, label }]`, main one first) rather than overwriting `email`.
+
+**Duplicate people**: before creating someone, search for them. If two records describe the same person, confirm with your user that it is the same person (two people can share a name) and which record to keep, then `merge_contacts` — entries, tasks, notes, companies, tags, details and notes move over, nothing is lost.
+
 **Scanning many contacts**: `list_contacts` with `fields: ["first_name", "last_name", "companies"]` skips long notes; filter with `company` (id or part of a name), `has_company`, or `updated_since`.
 
 **Link everything**: Use `link_entry_contact`, `link_task_contact`, `link_note_contact` to connect elements to people, and `link_entry_company`, `link_task_company`, `link_note_company` (or `company_ids`) to connect them to organizations. "Follow up with AFDAS on Friday" is a task linked to the AFDAS company. To see everything about an organization: `list_tasks`, `list_notes`, `list_entries` with `company_id`. To read one task: `get_task`.
@@ -178,6 +182,7 @@ Every note, entry, and task can connect to 0-N contacts AND 0-N tags. Use dedica
 | Active / favorite pages | `list_tags` with `archived: false` / `favorite: true` |
 | Create a company | `create_company` |
 | Link a person to a company | `create_contact` / `update_contact` with `company`, or `link_contact_company` |
+| Merge duplicate contacts | `merge_contacts` |
 | Merge duplicate companies | `merge_companies` |
 | Merge duplicate pages (tags) | `merge_tag` |
 | Link a note to a time block / an entry | `link_day_block_note` / `link_entry_note` |

@@ -19,8 +19,9 @@ Authorization: Bearer ksk_YOUR_API_KEY
 | GET | `/contacts` | List contacts. Query: `sort` (`first_name`, `last_name`, `created_at`, `updated_at`…), `order=asc\|desc`, `fields` (comma-separated: columns + `companies`, `last_interaction_date`), `company` (company id or part of its name), `has_company=true\|false`, `updated_since` (ISO), `include_last_interaction=true` |
 | GET | `/contacts/search?q=` | Search contacts (accent-insensitive: names, email, notes, phone, linked company names) |
 | GET | `/contacts/:id` | Get a single contact (with recent entries, tags, companies) |
-| POST | `/contacts` | Create a contact |
-| PATCH | `/contacts/:id` | Update a contact |
+| POST | `/contacts` | Create a contact. `emails` / `phones`: several, each `{ value, label }`. If a contact with the same name already exists, it is still created and `meta.hints` says so |
+| PATCH | `/contacts/:id` | Update a contact (`emails` / `phones` replace the whole list) |
+| POST | `/contacts/:id/merge` | Merge this contact into `{ target_id }`: entries, tasks, notes, day blocks, companies and tags move over without duplicates, empty details are filled, emails and phones combined, notes appended, @mentions rewritten, then this contact is deleted |
 | DELETE | `/contacts/:id` | Delete a contact (`?permanent=true` for hard delete) |
 | GET | `/contacts/:id/timeline` | Get full interaction timeline |
 
