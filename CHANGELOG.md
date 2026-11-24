@@ -4,6 +4,16 @@ All notable changes to the Keepsake Agent Skill will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.15.0] - 2026-11-24
+
+### Added
+- **The skill comes with the server.** The hosted Keepsake MCP server
+  (`https://app.keepsake.place/api/mcp`) now serves this skill through the MCP
+  skills extension. Clients that support it (Claude Code 2.1.331 or later on
+  Pro and Max, VS Code…) find it as soon as you connect, load it when needed,
+  and stay up to date with the server. Copying `SKILL.md` by hand is now
+  optional for them; other clients work exactly as before.
+
 ## [1.14.0] - 2026-11-23
 
 ### Added

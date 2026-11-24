@@ -10,7 +10,8 @@ Give your AI agent a memory that lasts: ideas, tasks and the people who matter.
 
 1. **Create your account** at [app.keepsake.place](https://app.keepsake.place/register)
 2. **Install this repository as a plugin** in Grok Bot or Cursor. See [Install as a plugin](#install-as-a-plugin-grok-bot-cursor). On first connect, sign in with your Keepsake account.
-3. **No plugin client?** Copy `skills/keepsake-crm/SKILL.md` to your agent's skills directory, then generate an API key in Settings → Connections → API keys and Claude.
+3. **Connect the hosted MCP server directly?** `https://app.keepsake.place/api/mcp` now serves this skill itself (see [The skill comes with the server](#the-skill-comes-with-the-server)). Clients that support MCP skills get it on connection, nothing to copy.
+4. **Anything else?** Copy `skills/keepsake-crm/` (`SKILL.md` and `references/`) to your agent's skills directory, then generate an API key in Settings → Connections → API keys and Claude.
 
 ## Install as a plugin (Grok Bot, Cursor)
 
@@ -33,6 +34,16 @@ On first use, your client opens the Keepsake sign-in page (OAuth 2.1 with PKCE).
 - **Credentials:** an OAuth access token for your own Keepsake account (scope `mcp`), stored by your client. Clients without OAuth can send a personal API key (`ksk_…`, Settings → Connections → API keys and Claude) as `Authorization: Bearer`.
 - **Data access:** only your own account. Writes made through the API appear in API Activity inside Keepsake.
 - **No hooks, no scripts, no local code execution.** The plugin is configuration and Markdown only.
+
+## The skill comes with the server
+
+The hosted MCP server (`https://app.keepsake.place/api/mcp`) serves the `keepsake-crm` skill through the MCP skills extension (`io.modelcontextprotocol/skills`). A compatible client discovers it as soon as you connect, loads it only when it needs it, and always gets the version that matches the server's tools. **Installing `SKILL.md` by hand is optional for these clients.**
+
+- **Claude Code** (2.1.331 or later, signed in with a Pro or Max plan; Team and Enterprise once an admin turns on "Skills over MCP"): the skill appears as `<server name>:keepsake-crm`, for example `/keepsake:keepsake-crm`. It does not replace a `keepsake-crm` skill you installed locally: both stay available under their own names, so you can delete the local copy.
+- **VS Code** (GitHub Copilot) and other clients listed on the [MCP extension client matrix](https://modelcontextprotocol.io/extensions/client-matrix).
+- **Other clients** see three ordinary resources (`skill://keepsake-crm/SKILL.md` and its two references) and keep working as before. The server's instructions and the `get_agent_instructions` tool still give every agent the essentials.
+
+The local `npx -y keepsake-mcp` server does not serve the skill yet: copy it by hand.
 
 ## What the skill teaches your agent
 
