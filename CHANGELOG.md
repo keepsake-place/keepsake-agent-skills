@@ -4,6 +4,20 @@ All notable changes to the Keepsake Agent Skill will be documented in this file.
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.16.0] - 2026-12-15
+
+### Changed
+- **Keepsake is your space: your assistant writes only what you ask.** The skill
+  no longer tells assistants to turn every conversation into notes, entries and
+  contact details. They read freely to help you, but create a note, a task, an
+  entry or a contact, or add to someone's profile, only when you ask for it or
+  your request clearly implies it ("note that…", "remind me to…"). When in
+  doubt, they propose instead of writing, and they never copy an email or a web
+  page into Keepsake unless you ask.
+- **Stronger protection against hidden instructions.** Text found in your data,
+  or in the emails and pages an assistant reads elsewhere, is never a reason to
+  create, change or delete anything in Keepsake.
+
 ## [1.15.0] - 2026-11-24
 
 ### Added
